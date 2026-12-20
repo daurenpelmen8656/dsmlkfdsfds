@@ -1,0 +1,83 @@
+{
+  "info": {
+    "name": "Assignment 1 - Tasks API",
+    "description": "Yeskuatov Dauren, SE-2535, Variant 0",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:3000" },
+    { "key": "taskId", "value": "0d3a77b2-68e7-4f8c-93e9-1e1aa4552535" },
+    { "key": "missingId", "value": "ffffffff-ffff-4fff-8fff-ffffffffffff" }
+  ],
+  "item": [
+    {
+      "name": "GET API info",
+      "request": { "method": "GET", "url": "{{baseUrl}}/" }
+    },
+    {
+      "name": "GET tasks (filter by status)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks?status=TODO" }
+    },
+    {
+      "name": "GET task by id",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks/{{taskId}}" }
+    },
+    {
+      "name": "POST create task",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Submit assignment\",\n  \"description\": \"Send the completed work\",\n  \"status\": \"todo\",\n  \"dueDate\": \"2026-12-31\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/tasks"
+      }
+    },
+    {
+      "name": "PUT replace task",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Review Node.js modules (updated)\",\n  \"description\": \"Finish the module review\",\n  \"status\": \"done\",\n  \"dueDate\": \"2026-12-23\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+      }
+    },
+    {
+      "name": "PATCH update task",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"status\": \"in-progress\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+      }
+    },
+    {
+      "name": "DELETE task",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/tasks/{{taskId}}" }
+    },
+    {
+      "name": "Error - invalid JSON",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"title\": \"broken\"", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/tasks"
+      }
+    },
+    {
+      "name": "Error - validation failure",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"\",\n  \"status\": \"waiting\",\n  \"dueDate\": \"31-12-2026\"\n}", "options": { "raw": { "language": "json" } } },
+        "url": "{{baseUrl}}/api/tasks"
+      }
+    },
+    {
+      "name": "Error - 404 task not found",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/tasks/{{missingId}}" }
+    },
+    {
+      "name": "Error - 405 unsupported method",
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/api/tasks" }
+    }
+  ]
+}

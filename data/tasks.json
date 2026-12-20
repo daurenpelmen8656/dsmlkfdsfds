@@ -1,0 +1,47 @@
+[
+  {
+    "id": "0d3a77b2-68e7-4f8c-93e9-1e1aa4552535",
+    "title": "Review Node.js modules",
+    "description": "Read the documentation for CommonJS modules and exports.",
+    "status": "done",
+    "dueDate": "2026-12-22",
+    "createdAt": "2026-12-10T09:00:00.000Z",
+    "updatedAt": "2026-12-18T14:30:00.000Z"
+  },
+  {
+    "id": "11bb22cc-33dd-44ee-8899-aabbccdde001",
+    "title": "Build task API routes",
+    "description": "Implement collection and item endpoints for the assignment.",
+    "status": "in-progress",
+    "dueDate": "2026-12-24",
+    "createdAt": "2026-12-11T10:15:00.000Z",
+    "updatedAt": "2026-12-19T08:20:00.000Z"
+  },
+  {
+    "id": "22cc33dd-44ee-55ff-9900-bbccdde002",
+    "title": "Write validation rules",
+    "description": "Check required fields, enum values, and date format.",
+    "status": "todo",
+    "dueDate": "2026-12-26",
+    "createdAt": "2026-12-12T11:00:00.000Z",
+    "updatedAt": "2026-12-12T11:00:00.000Z"
+  },
+  {
+    "id": "33dd44ee-55ff-6600-aa11-ccddee000003",
+    "title": "Prepare Postman requests",
+    "description": "Document successful and error response examples.",
+    "status": "todo",
+    "dueDate": "2026-12-28",
+    "createdAt": "2026-12-13T12:45:00.000Z",
+    "updatedAt": "2026-12-13T12:45:00.000Z"
+  },
+  {
+    "id": "44ee55ff-6600-7711-bb22-ddee00000004",
+    "title": "Check assignment README",
+    "description": "Confirm setup instructions and curl examples are complete.",
+    "status": "in-progress",
+    "dueDate": "2026-12-30",
+    "createdAt": "2026-12-14T13:10:00.000Z",
+    "updatedAt": "2026-12-19T09:00:00.000Z"
+  }
+]
