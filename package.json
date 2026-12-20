@@ -1,0 +1,11 @@
+{
+  "name": "assignment-1-node-task-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Assignment 1: Server-Side Programming Fundamentals with Node.js",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  }
+}
